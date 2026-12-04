@@ -1,7 +1,7 @@
 {
   "name": "keenable",
-  "version": "1.1.0",
-  "description": "Keyless web search and page-content extraction for Grok Build via Keenable's hosted MCP server. No signup or API key required.",
+  "version": "1.2.0",
+  "description": "Web search, page-content extraction, and Live Monitors for Grok Bot and Grok Build via Keenable's hosted MCP server.",
   "author": {
     "name": "Keenable",
     "url": "https://github.com/keenableai"
@@ -13,7 +13,9 @@
     "keenable",
     "web-search",
     "content-extraction",
-    "keyless",
+    "live-monitors",
+    "monitoring",
+    "alerts",
     "research",
     "mcp"
   ]

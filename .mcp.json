@@ -2,8 +2,8 @@
   "mcpServers": {
     "keenable": {
       "type": "http",
-      "url": "https://api.keenable.ai/mcp",
-      "note": "Keenable's hosted MCP server for web search and page-content extraction. Keyless: the public path needs no API key or signup and is rate-limited per IP; this entry sends no credentials."
+      "url": "https://api.keenable.ai/mcp-oauth",
+      "placement": "server"
     }
   }
 }
