@@ -18,10 +18,10 @@ description: Watch the web for a topic and tell the user as soon as news appears
 
 For catch-up on a topic, identify the requested monitor. Read across the account only if the user asks for all monitors. Follow the read tool advertised by the connection.
 
-- With `get_deliveries`, scope the read to `monitor_id`. If supported, use `peek: true` to preserve the reader’s position. While the list reports `has_more`, pass the last processed delivery ID as `after` with the same monitor ID. If a delivery returns a nonempty `next_cursor` and the tool accepts `cursor`, follow it to read the recorded results. When `truncated` is true, tell the user that the monitor capped this delivery. Paging cannot recover matches excluded by that cap.
+- With `get_deliveries`, scope the read to `monitor_id`. To consume unread deliveries, omit `after` and repeat while `has_more` is true, keeping the same monitor and reader. To inspect without consuming, use `peek: true` first, then page explicitly with the last delivery ID as `after`. An explicit `after` leaves the stored position unchanged. If a delivery returns a nonempty `next_cursor` and the tool accepts `cursor`, follow it to read the recorded results. When `truncated` is true, tell the user that the monitor capped this delivery. Paging cannot recover matches excluded by that cap.
 - With `get_monitor_results`, follow its advertised selector and field names. To inspect unread results, peek once and report whether `hasMore` indicates more are waiting. To consume unread results, repeat the consuming read while `hasMore` is true. For an explicit per-monitor history replay, use `includeSeen` and follow `nextCursor` when available.
 
-To pause, use `update_monitor` with status `paused` when advertised. Confirm before deleting. Report the restore deadline returned by the tool. If a requested operation is unavailable on this connection, tell the user.
+To pause, use `update_monitor` with status `paused` when advertised. Check the advertised deletion behavior before asking for confirmation. On a legacy connection, explain that deleting also permanently removes the results. Offer restoration only if the connection exposes soft deletion and `restore_monitor`, and report the deadline returned on deletion. If a requested operation is unavailable on this connection, tell the user.
 
 Examples of what the user may ask, and the query to use:
 - "Tell me when xAI ships something" → "new model and product releases by xAI"

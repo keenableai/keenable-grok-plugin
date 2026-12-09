@@ -27,7 +27,7 @@ Check the signed-in server’s tool list before each operation. Use the monitor 
 | `get_monitor` | Read one monitor by id. |
 | `update_monitor` | Update a monitor's query, schedule, webhook, status (`active`/`paused`), or settings. |
 | `trigger_monitor` | Queue a run. Check the receiver to verify delivery. |
-| `delete_monitor` | Soft-delete a monitor and return its restore deadline. |
+| `delete_monitor` | On v2, soft-delete a monitor and return its restore deadline. Legacy deletion permanently removes its results. |
 | `restore_monitor` | Restore a monitor before its returned deadline. |
 | `get_deliveries` | Read deliveries across all monitors or a single monitor, tracking the reader's place. |
 
