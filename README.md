@@ -16,7 +16,7 @@ Monitors tools alongside web search and page extraction.
 
 ## Tools
 
-The signed-in server advertises the tools and schemas available to your account. The monitor recipes below require its v2 contract.
+Check the signed-in server’s tool list before each operation. Use the monitor tools below only when the server advertises their names and arguments. Connections that expose `get_monitor_results` can read results with that tool.
 
 | Tool | What it does |
 |---|---|
