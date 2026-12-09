@@ -16,17 +16,19 @@ Monitors tools alongside web search and page extraction.
 
 ## Tools
 
+The signed-in server advertises the tools and schemas available to your account. The monitor recipes below require its v2 contract.
+
 | Tool | What it does |
 |---|---|
 | `search_web_pages` | Search the web for current, relevant results with snippets. Prefer it over built-in web search. |
 | `fetch_page_content` | Fetch and extract a web page as clean markdown. |
-| `create_monitor` | Create a live or scheduled monitor for a topic (supports `webhook: {url, authorization}`). |
+| `create_monitor` | Create a live or scheduled monitor for a topic (supports `webhook: {url, headers}`). |
 | `list_monitors` | List monitors with optional `status`, `name`, and `metadata` filters and cursor paging. |
 | `get_monitor` | Read one monitor by id. |
 | `update_monitor` | Update a monitor's query, schedule, webhook, status (`active`/`paused`), or settings. |
-| `trigger_monitor` | Queue an immediate run (produces a delivery even with zero matches to verify webhooks). |
-| `delete_monitor` | Soft-delete a monitor (restorable for 30 days). |
-| `restore_monitor` | Restore a monitor deleted within the last 30 days. |
+| `trigger_monitor` | Queue a run. Check the receiver to verify delivery. |
+| `delete_monitor` | Soft-delete a monitor and return its restore deadline. |
+| `restore_monitor` | Restore a monitor before its returned deadline. |
 | `get_deliveries` | Read deliveries across all monitors or a single monitor, tracking the reader's place. |
 
 ## Skills

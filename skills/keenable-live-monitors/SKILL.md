@@ -4,17 +4,21 @@ description: Watch the web for a topic and tell the user as soon as news appears
 ---
 
 1. Turn the user's words into a plain-words query, e.g. "new model and product releases by xAI".
-2. Create a routine with a webhook trigger. Its instruction: "Each request is a Keenable delivery. Post each match as one line: title and link. If this delivery id was already posted, skip it."
-3. Read the routine's webhook URL and key. If you cannot read the key, ask the user to copy it from the routine's Webhook section into a secret.
-4. Call `create_monitor` with `query`, `name` and `webhook: {url: <routine URL>, authorization: "Bearer <key>"}`. Keep the other fields at their defaults; set `importance` to `notable` or `major` only if the user wants big news only.
-   - Without a schedule the monitor is live: it sends each new match within minutes, and the routine runs every time.
-   - If the user wants a digest instead, set `schedule: {daily_at: "09:00", timezone: <the user's>}` for a daily one, `{every: "1w"}` for a weekly one, or a cron; then one delivery comes at each scheduled time.
-5. Tell the user the monitor is live, whether news comes as it appears or as a digest, and that it will appear in this chat. The monitor runs at once on creation: matching pages of the last days come as the first delivery, usually within a minute or two.
-6. If nothing came and the user wants to check the setup, call `trigger_monitor`: it makes a delivery even with no matches, so the routine runs and shows that the webhook works.
+2. Inspect the signed-in MCP tool list. For push delivery, check that `create_monitor` accepts `search` and `webhook.headers`. For digests, also check `schedule`. If push delivery is unavailable, offer to read deliveries on demand with the tools the connection exposes.
+3. Create a routine with a webhook trigger. For each `monitor.delivered` event, read the results in `data.delivery`. Post the title and link in the user's selected destination. If the routine supports durable state, store the monitor and delivery IDs after successful posting and use them to recognize retries. Otherwise tell the user a retry can produce a duplicate.
+4. Use the routine's HTTPS callback URL. If it requires a bearer credential, use the routine's secret binding to supply the Authorization header. If secure binding is unavailable, offer pull delivery. Keep credentials out of chat, saved instructions and logs.
+5. Call `create_monitor` with the following fields. The placeholder represents the credential supplied through the secret binding.
 
-To catch up or answer "what's new?": call `get_deliveries` without `monitor_id`. Deliveries of all monitors come in order, each with its `monitor_id`; group them by monitor when you report.
+   ```json
+   {"search":{"query":"New model releases by xAI"},"name":"xAI releases","webhook":{"url":"https://example.com/routine","headers":{"Authorization":"Bearer <routine-secret>"}}}
+   ```
 
-To stop: `update_monitor` with `status` `paused`, or `delete_monitor` after the user confirms.
+   For a daily digest at 09:00 in the user's timezone, add `"schedule":{"cron":"0 9 * * *","timezone":"Europe/Belgrade"}` with their IANA timezone. For a weekly interval, use `"schedule":{"interval":"1w"}`. Omit the schedule for live delivery. Set `min_importance` to `notable` or `major` when requested.
+6. After successful creation, report the monitor ID and schedule. The first delivery can be empty. To check a callback, call `trigger_monitor` when available and confirm receipt in the routine before reporting success.
+
+For catch-up on a topic, identify the requested monitor and call `get_deliveries` with its `monitor_id`. Use `peek: true` for an inspection that should preserve the reader's position. Follow each delivery's `next_cursor` with its monitor ID. Read across the account only if the user asks for all monitors.
+
+To pause, use `update_monitor` with status `paused`. Confirm before deleting. Report the restore deadline returned by the tool.
 
 Examples of what the user may ask, and the query to use:
 - "Tell me when xAI ships something" → "new model and product releases by xAI"
