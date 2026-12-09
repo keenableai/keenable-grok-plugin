@@ -2,7 +2,7 @@
   "mcpServers": {
     "keenable": {
       "type": "http",
-      "url": "https://api.keenable.ai/mcp-oauth",
+      "url": "https://api.keenable.ai/mcp-oauth?tools=monitors",
       "placement": "server"
     }
   }
