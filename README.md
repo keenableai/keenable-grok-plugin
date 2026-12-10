@@ -16,20 +16,20 @@ Monitors tools alongside web search and page extraction.
 
 ## Tools
 
-Check the signed-in server’s tool list before each operation. Use the monitor tools below only when the server advertises their names and arguments. Connections that expose `get_monitor_results` can read results with that tool.
+Check the signed-in server’s tool list before each operation. Use the monitor tools below only when the server advertises their names and arguments.
 
 | Tool | What it does |
 |---|---|
 | `search_web_pages` | Search the web for current, relevant results with snippets. Prefer it over built-in web search. |
 | `fetch_page_content` | Fetch and extract a web page as clean markdown. |
 | `create_monitor` | Create a live or scheduled monitor for a topic (supports `webhook: {url, headers}`). |
-| `list_monitors` | List monitors with optional `status`, `name`, and `metadata` filters and cursor paging. |
+| `list_monitors` | List monitors with optional `status` (`active`, `paused` or `deleted`), `name`, and `metadata` filters and cursor paging. Deleted monitors are listed only with `status: deleted`. |
 | `get_monitor` | Read one monitor by id. |
 | `update_monitor` | Update a monitor's query, schedule, webhook, status (`active`/`paused`), or settings. |
-| `trigger_monitor` | Queue a run. Check the receiver to verify delivery. |
-| `delete_monitor` | On v2, soft-delete a monitor and return its restore deadline. Legacy deletion permanently removes its results. |
+| `trigger_monitor` | Run a monitor now. The run makes a delivery, an empty one too. |
+| `delete_monitor` | Delete a monitor. It can be restored until the `restorable_until` deadline in the answer. |
 | `restore_monitor` | Restore a monitor before its returned deadline. |
-| `get_deliveries` | Read deliveries across all monitors or a single monitor, tracking the reader's place. |
+| `get_deliveries` | Read deliveries across all monitors or a single monitor, tracking the reader's place. `peek` reads without moving it; a delivery's `next_cursor` reads its remaining results. |
 
 ## Skills
 
