@@ -5,8 +5,8 @@ Search the web, extract clean page content, and watch topics in real time with
 
 Keenable is an LLM-optimized web search, extraction, and live monitoring API built
 for agents. This plugin connects to Keenable's hosted OAuth MCP server
-(`https://api.keenable.ai/mcp-oauth?tools=monitors`) and includes skills for web research,
-multi-source deep research, and Live Monitors wired to Grok Bot routines.
+(`https://api.keenable.ai/mcp-oauth?tools=monitors`) and includes skills for web search, page
+reading, multi-source deep research, and Live Monitors wired to Grok Bot routines.
 
 ## Installation
 
@@ -35,7 +35,8 @@ Check the signed-in server’s tool list before each operation. Use the monitor 
 
 | Skill | What it does |
 |---|---|
-| `keenable-web` | Coordinates the search and extract tools for everyday web research. |
+| `keenable-search` | Web searches: queries, the `objective` field, site and date filters, citing results. |
+| `keenable-fetch` | Reading pages: up to 20 URLs a call, extraction prompts, live reads. |
 | `keenable-deep-research` | Runs iterative, multi-source research and synthesizes a cited answer. |
 | `keenable-live-monitors` | Turns a topic into a Live Monitor wired to a Grok Bot routine webhook, or reads new deliveries on demand. |
 
