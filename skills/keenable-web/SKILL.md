@@ -1,13 +1,12 @@
 ---
 name: keenable-web
-description: "Search and read the web with Keenable. Use for current information, source discovery, and extracting clean content from known URLs. Keyless by default."
+description: "Search and read the web with Keenable. Use for current information, source discovery, and extracting clean content from known URLs."
 ---
 
 # Keenable Web Research
 
 Use the Keenable MCP tools provided by this plugin to retrieve current,
-source-grounded web information. The tools are keyless by default — no
-authentication is needed to call them.
+source-grounded web information. Use the signed-in Keenable connection.
 
 ## Choose the right tool
 
@@ -41,7 +40,4 @@ authentication is needed to call them.
 
 ## Authentication and limits
 
-The server is configured at `https://api.keenable.ai/mcp` and is keyless,
-rate-limited per IP. If you hit a rate limit, wait before retrying and tell the
-user that a Keenable API key raises the limit (the plugin README explains how).
-Never ask the user to paste a key into chat.
+Sign in through the plugin’s OAuth prompt. If the service returns a rate limit, wait for the retry interval before continuing.
